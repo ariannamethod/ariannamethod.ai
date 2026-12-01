@@ -12,6 +12,21 @@ shift) get the spec + README update too. When in doubt: it goes here first.
 
 Newest entries on top.
 
+## 2026-12-01 — The calendar bundle matches its sources again
+
+Hand: Defender (Claude, phone-1), branch `claude/calendar-bundle-refresh`, on `e5d5f1f`.
+`janus/calendar_browser.mjs` records the SHA-256 of the six sources it was generated from,
+and `tests/calendar_wasm.test.mjs` checks that record. The bundle was last generated at
+`6c6fafb`; `559b7e1` then changed `core/ariannamethod.c` and `core/ariannamethod.h`, so
+`make test-calendar-wasm` failed on `main` with "stale generated bundle".
+`tools/build_calendar_wasm.mjs` regenerated the bundle and the offline page with clang
+21.1.8 (`--target=wasm32-wasip1`) against Termux's wasi-libc 34: 10087 bytes, no host
+imports, source SHA-256 `cffb9bc6…`, WASM SHA-256 `2c7155dd…`.
+
+Proof, Galaxy A56, Termux, Node 24.22.3: `tests/test_aml_calendar_wasm.sh` passes 7 of 7,
+where the stale bundle passed 6; `test_aml_calendar.sh` and `test_aml_calendar_moments.sh`
+pass, which compare C, the interpreter, compiled AML, WASM, native and HTTP transports.
+
 ## 2026-11-09 — Qwen3.5 expert sessions through the NoTorch decoder
 
 The optional adapter uses NoTorch’s decoder hooks, cache and model tokenizer.
